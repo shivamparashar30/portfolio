@@ -1,13 +1,13 @@
-import DonationImg from "./assets/images/all-in-one-donation.png";
-import FurnitureImg from "./assets/images/furniture.png";
-import FoodImg from "./assets/images/food delivery.png";
-import SkillScanImg from "./assets/images/ai-skill-scan.png";
-import MovieImg from "./assets/images/movie ticket booking.png";
-import AdminImg from "./assets/images/AdminDB.png";
-import BodyFatImg from "./assets/images/body-fat-calc.png";
-import CadenceImg from "./assets/images/candence.png";
-import SpendlyImg from "./assets/images/expendly.png";
-import PulseImg from "./assets/images/pulse care.png";
+import DonationImg from "./assets/web/all-in-one-donation.webp";
+import FurnitureImg from "./assets/web/furniture.webp";
+import FoodImg from "./assets/web/food-delivery.webp";
+import SkillScanImg from "./assets/web/ai-skill-scan.webp";
+import MovieImg from "./assets/web/movie-ticket-booking.webp";
+import AdminImg from "./assets/web/admin-dashboard.webp";
+import BodyFatImg from "./assets/web/body-fat-calc.webp";
+import CadenceImg from "./assets/web/cadence.webp";
+import SpendlyImg from "./assets/web/spendly.webp";
+import PulseImg from "./assets/web/pulse-care.webp";
 
 export const links = {
   github: "https://github.com/shivamparashar30",

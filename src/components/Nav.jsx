@@ -4,7 +4,7 @@ import { links, nav, projects } from "../data";
 import { scrollToId } from "../lib/scroll";
 import { Icon, ease } from "./ui";
 import Resume from "../assets/file/Shivam_Parashar_Resume_Nov_26.pdf";
-import Avatar from "../assets/photo-cutout.png";
+import Avatar from "../assets/web/photo-cutout.webp";
 
 const HINTS = {
   restaurant: "Restaurant system, live in production",

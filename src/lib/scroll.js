@@ -15,7 +15,8 @@ export const prefersReducedMotion = () =>
  *  Skipped entirely for reduced-motion users (native scrolling). */
 export function startSmoothScroll() {
   if (lenis || prefersReducedMotion()) return () => {};
-  lenis = new Lenis({ duration: 1.15, easing: (t) => 1 - Math.pow(1 - t, 4) });
+  // A touch slower than native: each wheel step travels less and glides a little longer.
+  lenis = new Lenis({ duration: 1.35, wheelMultiplier: 0.8, easing: (t) => 1 - Math.pow(1 - t, 4) });
   lenis.on("scroll", ScrollTrigger.update);
   const tick = (time) => lenis?.raf(time * 1000);
   gsap.ticker.add(tick);

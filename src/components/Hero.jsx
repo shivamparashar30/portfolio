@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
-import Profile from "../assets/photo-cutout.png";
+import Profile from "../assets/web/photo-cutout.webp";
 import Resume from "../assets/file/Shivam_Parashar_Resume_Nov_26.pdf";
 import { links } from "../data";
 import { scrollToId } from "../lib/scroll";

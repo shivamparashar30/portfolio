@@ -104,7 +104,7 @@ function Head({ look }) {
 
 export default function Skater({ look = 3, wheel, className = "" }) {
   if (art[look]) {
-    return <img src={art[look]} alt="Illustration of Shivam riding a skateboard" className={className} draggable={false} />;
+    return <img src={art[look]} alt="Illustration of Shivam riding a skateboard" className={className} draggable={false} loading="eager" decoding="async" />;
   }
   const L = LOOKS[look];
   const tee = look === 0;

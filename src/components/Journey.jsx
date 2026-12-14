@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
-  AnimatePresence, motion, useAnimationControls, useMotionValue, useReducedMotion, useSpring, useTransform,
+  motion, useAnimationControls, useMotionValue, useReducedMotion, useSpring, useTransform,
 } from "framer-motion";
 import { useGSAP } from "@gsap/react";
 import { education, experience } from "../data";
@@ -20,7 +20,7 @@ const CHAPTERS = [
   { year: "2025", tag: "Now", tint: "bg-tint-blue", sky: "#E2EAFC", when: chemflo.when, title: chemflo.role, org: `${chemflo.org} · ${chemflo.where}`, points: chemflo.points },
 ];
 const LAST = CHAPTERS.length - 1;
-const SCROLLS = 3.4; // viewport heights the ride lasts
+const SCROLLS = 5; // viewport heights the ride lasts (longer = calmer)
 const GROUND = 0.2; // ground band height, as a share of the stage
 const GROW = [0.92, 0.96, 0.99, 1.03];
 const SUN = ["#F7D774", "#C9BCF5", "#9FDDBF", "#A9C1F7"];
@@ -165,19 +165,22 @@ function Rider({ stage, lean }) {
     <motion.div style={{ rotate: lean, originX: 0.5, originY: 1 }} className="relative h-full">
       <motion.div className="h-full origin-bottom" animate={{ scale: GROW[stage] }} transition={{ type: "spring", stiffness: 260, damping: 16 }}>
         <motion.div animate={hop} className="h-full origin-bottom">
-          <div className="ride-bob h-full">
-            <AnimatePresence mode="popLayout" initial={false}>
+          <div className="ride-bob relative h-full">
+            {/* soft shadow under the board (cheaper than a filter on the image) */}
+            <span className="absolute -bottom-1 left-[12%] h-3 w-[76%] rounded-full bg-[rgb(22_24_29/0.18)] blur-[6px]" aria-hidden />
+            {/* all four looks are mounted (and so preloaded) up front; swapping is a crossfade, never a download */}
+            {CHAPTERS.map((_, i) => (
               <motion.div
-                key={stage}
-                initial={{ opacity: 0, scale: 0.85, filter: "blur(8px)" }}
-                animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-                exit={{ opacity: 0, scale: 1.1, filter: "blur(8px)" }}
-                transition={{ duration: 0.4, ease }}
-                className="h-full origin-bottom"
+                key={i}
+                className="absolute inset-0 origin-bottom"
+                initial={false}
+                animate={{ opacity: i === stage ? 1 : 0, scale: i === stage ? 1 : 0.94 }}
+                transition={{ duration: 0.28, ease }}
+                style={{ willChange: "opacity, transform" }}
               >
-                <Skater look={stage} className="h-full w-auto drop-shadow-[0_16px_18px_rgba(22,24,29,0.18)]" />
+                <Skater look={i} className="h-full w-auto" />
               </motion.div>
-            </AnimatePresence>
+            ))}
           </div>
         </motion.div>
         <Sparkles key={stage} />
@@ -250,16 +253,16 @@ export default function Journey() {
           start: "top top",
           end: () => `+=${window.innerHeight * SCROLLS}`,
           pin: true,
-          scrub: 0.9,
+          scrub: 1.4,
           anticipatePin: 1,
           invalidateOnRefresh: true,
           onUpdate: (self) => vel.set(self.getVelocity()),
         },
       });
       // pause at each signboard, glide between them
-      tl.to(p, { t: 0, duration: 0.3 });
+      tl.to(p, { t: 0, duration: 0.45 });
       for (let i = 1; i <= LAST; i++) {
-        tl.to(p, { t: i, duration: 1, ease: "power2.inOut" }).to(p, { t: i, duration: i === LAST ? 0.3 : 0.4 });
+        tl.to(p, { t: i, duration: 1, ease: "power2.inOut" }).to(p, { t: i, duration: i === LAST ? 0.45 : 0.6 });
       }
       apply();
     },
@@ -370,7 +373,7 @@ export default function Journey() {
             </div>
 
             {/* progress */}
-            <div className="absolute left-1/2 top-[max(5.5rem,9%)] z-20 flex -translate-x-1/2 items-center gap-3 rounded-full bg-surface/80 px-4 py-2 shadow-sm ring-1 ring-line backdrop-blur">
+            <div className="absolute bottom-[6%] left-1/2 z-20 flex md:bottom-auto md:top-[max(5.5rem,9%)] -translate-x-1/2 items-center gap-3 rounded-full bg-surface/80 px-4 py-2 shadow-sm ring-1 ring-line backdrop-blur">
               <span className="font-mono text-[12px] text-muted tabular">
                 {String(stage + 1).padStart(2, "0")} / {String(CHAPTERS.length).padStart(2, "0")}
               </span>
