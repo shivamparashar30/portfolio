@@ -220,7 +220,9 @@ export default function Journey() {
     let last = "";
     const on = () => {
       const g = layout();
-      const key = `${g.vw}x${Math.round(g.vh / 40)}`; // ignore tiny height changes (mobile URL bar)
+      // Rebuild only when the width changes. Phones change the height whenever the address bar
+      // slides in (e.g. on scrolling up); rebuilding then would snap the ride back to chapter 1.
+      const key = `${g.vw}`;
       if (key !== last) {
         last = key;
         setGeo(g);
@@ -264,6 +266,8 @@ export default function Journey() {
       for (let i = 1; i <= LAST; i++) {
         tl.to(p, { t: i, duration: 1, ease: "power2.inOut" }).to(p, { t: i, duration: i === LAST ? 0.45 : 0.6 });
       }
+      // Start from wherever the page is scrolled to, not from chapter 1.
+      tl.progress(tl.scrollTrigger ? tl.scrollTrigger.progress : 0);
       apply();
     },
     { scope: stageRef, dependencies: [geo, reduce], revertOnUpdate: true }
