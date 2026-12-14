@@ -62,7 +62,7 @@ export default function Nav() {
       />
       <motion.header
         className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-300 ${
-          solid || open ? "border-line bg-bg/85 backdrop-blur-xl" : "border-transparent bg-transparent"
+          solid || open ? "border-line bg-bg/95 md:bg-bg/85 md:backdrop-blur-xl" : "border-transparent bg-transparent"
         }`}
         animate={{ y: hidden ? "-100%" : "0%" }}
         transition={{ duration: 0.35, ease }}

@@ -85,9 +85,9 @@ function Photo({ size, parallax = false }) {
         transition={{ type: "spring", stiffness: 110, damping: 16, delay: 0.15 }}
         aria-hidden="true"
       >
-        <span className="absolute -inset-2 rounded-full bg-gradient-to-br from-tint-peach via-tint-sun to-tint-blue opacity-70 blur-xl" />
+        <span className="absolute -inset-6 rounded-full" style={{ background: "radial-gradient(closest-side, rgb(var(--tint-sun) / 0.9) 70%, rgb(var(--tint-sun) / 0))" }} />
         <span className="absolute inset-0 rounded-full bg-gradient-to-br from-tint-peach via-tint-sun to-tint-blue ring-4 ring-surface" />
-        <span className="absolute inset-[12%] rounded-full bg-white/40 blur-2xl" />
+        <span className="absolute inset-[8%] rounded-full" style={{ background: "radial-gradient(closest-side, rgb(255 255 255 / 0.45), rgb(255 255 255 / 0))" }} />
         {/* accent ring that draws itself */}
         <svg className="absolute -inset-3 h-[calc(100%+1.5rem)] w-[calc(100%+1.5rem)] -rotate-90" viewBox="0 0 100 100">
           <motion.circle
@@ -120,8 +120,8 @@ function Photo({ size, parallax = false }) {
             decoding="async"
             fetchpriority="high"
             className="block w-full max-w-none drop-shadow-[0_18px_24px_rgba(22,24,29,0.22)]"
-            initial={reduce ? false : { opacity: 0, y: "22%", filter: "blur(10px)" }}
-            animate={{ opacity: 1, y: "0%", filter: "blur(0px)" }}
+            initial={reduce ? false : { opacity: 0, y: "22%" }}
+            animate={{ opacity: 1, y: "0%" }}
             transition={{ duration: 1.1, ease, delay: 0.35 }}
           />
         </motion.div>
@@ -134,8 +134,8 @@ export default function Hero() {
   return (
     <section id="top" className="relative overflow-hidden pb-12 pt-20 sm:pb-24 sm:pt-28 lg:flex lg:min-h-[92svh] lg:items-center lg:pt-24">
       {/* soft colour washes */}
-      <div className="pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-tint-blue blur-3xl" aria-hidden="true" />
-      <div className="pointer-events-none absolute -left-40 bottom-0 h-[420px] w-[420px] rounded-full bg-tint-peach/70 blur-3xl" aria-hidden="true" />
+      <div className="pointer-events-none absolute -right-48 -top-48 h-[640px] w-[640px] rounded-full" style={{ background: "radial-gradient(closest-side, rgb(var(--tint-blue)), rgb(var(--tint-blue) / 0))" }} aria-hidden="true" />
+      <div className="pointer-events-none absolute -left-48 -bottom-16 h-[540px] w-[540px] rounded-full" style={{ background: "radial-gradient(closest-side, rgb(var(--tint-peach) / 0.75), rgb(var(--tint-peach) / 0))" }} aria-hidden="true" />
 
       <Container className="relative">
         <div className="grid items-center gap-12 lg:grid-cols-12">
@@ -228,7 +228,7 @@ export default function Hero() {
 
             <motion.div
               {...fade(0.85)}
-              className="mt-6 flex items-center gap-3 rounded-2xl bg-surface/80 p-3 pl-4 ring-1 ring-line backdrop-blur sm:hidden"
+              className="mt-6 flex items-center gap-3 rounded-2xl bg-surface/95 p-3 pl-4 ring-1 ring-line sm:hidden"
             >
               <p className="min-w-0 flex-1 text-[13.5px] leading-snug text-muted">
                 <span className="font-medium text-ink">Software Engineer at Chemflo</span>
