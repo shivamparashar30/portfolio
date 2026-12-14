@@ -1,3 +1,202 @@
+/* Design notes: light warm paper, ink text, one cobalt accent with soft pastel tints; Bricolage Grotesque over Geist.
+   One authored motion moment (the pinned restaurant-system story); everything else is quiet.
+   Every colour and font goes through the tokens below. */
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  --bg: 248 246 241;
+  --surface: 255 255 255;
+  --surface-2: 239 236 229;
+  --line: rgba(22, 24, 29, 0.08);
+  --line-strong: rgba(22, 24, 29, 0.16);
+  --text: 22 24 29;
+  --muted: 84 89 102;
+  --faint: 112 117 129;
+  --accent: 55 88 214;
+  --accent-ink: 255 255 255;
+  --ok: 30 140 90;
+  --warn: 196 140 20;
+  --danger: 210 60 60;
+
+  --tint-blue: 222 231 251;
+  --tint-mint: 219 241 230;
+  --tint-peach: 252 229 214;
+  --tint-lilac: 233 230 250;
+  --tint-sun: 250 239 204;
+
+  --rms-ivory: 247 242 233;
+  --rms-paper: 255 253 248;
+  --rms-forest: 38 61 43;
+  --rms-deep: 20 32 23;
+  --rms-terracotta: 196 119 84;
+  --rms-gold: 191 164 119;
+  --rms-sage: 168 173 138;
+  --rms-ink: 30 36 32;
+  --rms-mute: 107 113 108;
+  --rms-rule: rgba(30, 36, 32, 0.1);
+
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --page: 1240px;
+  color-scheme: light;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+html {
+  background: rgb(var(--bg));
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  background: rgb(var(--bg));
+  color: rgb(var(--text));
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: rgb(var(--accent));
+  color: rgb(var(--accent-ink));
+}
+
+input,
+textarea {
+  caret-color: rgb(var(--accent));
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 3px;
+  border-radius: 6px;
+  transition: none;
+}
+
+/* Scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: rgb(var(--bg));
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--faint) / 0.4);
+  border: 2px solid rgb(var(--bg));
+  border-radius: 10px;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Gentle float for the hero badges */
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.float-y {
+  animation: float-y 5s ease-in-out infinite;
+}
+
+/* Kitchen ticket pulse for overdue items (respecting reduced motion below) */
+@keyframes ticket-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+.ticket-late {
+  animation: ticket-pulse 1.6s ease-in-out infinite;
+}
+
+/* Journey skater: a light rolling bob */
+@keyframes ride-bob {
+  to {
+    transform: translateY(-1.6px);
+  }
+}
+.ride-bob {
+  animation: ride-bob 0.45s ease-in-out infinite alternate;
+}
+
+/* Toolkit logo marquee: the track holds two copies, so sliding by half loops seamlessly */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track {
+  animation: marquee var(--marquee-speed, 40s) linear infinite;
+}
+.marquee-track[data-reverse] {
+  animation-direction: reverse;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
